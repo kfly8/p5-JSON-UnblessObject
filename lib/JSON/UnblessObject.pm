@@ -5,7 +5,7 @@ use warnings;
 
 use parent qw(Exporter);
 
-our $VERSION = "v0.20.0";
+our $VERSION = "v0.21.0";
 
 our @EXPORT_OK = qw(
     unbless_object
