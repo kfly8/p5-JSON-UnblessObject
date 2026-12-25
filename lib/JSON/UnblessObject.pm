@@ -1,10 +1,11 @@
 package JSON::UnblessObject;
+use 5.024000;
 use strict;
 use warnings;
 
 use parent qw(Exporter);
 
-our $VERSION = "0.02";
+our $VERSION = "v0.20.0";
 
 our @EXPORT_OK = qw(
     unbless_object
