@@ -8,7 +8,9 @@ is system($^X, (map { "-I$_" } grep { !ref } @INC), '-e', 'require JSON::Unbless
 
 package Local::Collection {
     use overload '@{}' => sub {
-        die 'expected the three arguments of an overload' unless @_ == 3;
+        use warnings FATAL => 'all';
+        my (undef, $other, $swapped) = @_;
+        die 'expected the arguments of an overload' unless @_ == 3 && !defined $other && $swapped == 0;
         $_[0]->{items};
     }, fallback => 1;
 }

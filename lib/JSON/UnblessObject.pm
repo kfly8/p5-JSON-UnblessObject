@@ -50,7 +50,7 @@ sub list {
     my ($object) = @_;
 
     if (my $to_list = overload::Method($object,'@{}')) {
-        return $to_list->($object, undef, ''); # the arguments Perl gives to an overload
+        return $to_list->($object, undef, !!0); # the arguments Perl gives to an overload
     }
 
     if ($object->can('next')) {
